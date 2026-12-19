@@ -1,7 +1,70 @@
+const STATS = [
+  // Common stats
+  "range",
+  "health",
+  // Tower only stats
+  "damage",
+  "armor",
+  "attackInterval",
+  // Harvester only stats
+  "harvestAmount",
+  "harvestInterval",
+  "harvestTypes",
+  "harvestRange",
+  "harvestResources",
+]
+
+// Custom mapping functions between stats and actual useful values
+function mapStat(stat, value) {
+  const overrides = {
+    "attackInterval": v => ["attack_speed", 1 + 1 / v]
+  }
+
+  if (stat in overrides) {
+    return overrides[stat](value)
+  }
+
+  return [camelToSnake(stat), value]
+}
+
 class Unit {
   constructor(unit, definition) {
     this.word = unit.word
-    this.unit = unit
+    this.kind = unit.kind
+    this.budget = unit.budget
+    this.scrabble = unit.scrabble
+
+    this.stats = new Map()
+
+    for (const stat of STATS) {
+      if (stat in unit) {
+        this.stats.set(...mapStat(stat, unit[stat]))
+      }
+    }
+
+    if ("specials" in unit) {
+      for (const {name, value} of unit.specials) {
+        this.stats.set(name, value)
+      }
+    }
+
+    this.add_mod = new Map()
+    this.mult_mod = new Map()
+    if ("deltas" in unit) {
+      for (const {stat, op, value} of unit.deltas) {
+        switch (op) {
+          case "grant":
+          case "add":
+            this.add_mod.set(stat, this.add_mod.getOrInsert(stat, 0) + value)
+            break;
+          case "mult":
+            this.mult_mod.set(stat, this.mult_mod.getOrInsert(stat, 0) * value)
+            break;
+          default:
+            console.error(`Unknown modifier op ${op}`)
+        }
+      }
+    }
 
     // Merges unit and definition
     this.definition = undefined
@@ -15,10 +78,8 @@ class Unit {
   }
 
   kindClass() {
-    return this.unit.kind.toLowerCase().replaceAll("_", "-")
+    return this.kind.toLowerCase().replaceAll("_", "-")
   }
-
-  
 }
 
 class Table {

@@ -1,5 +1,29 @@
+ :root {
+  color-scheme: dark;
+  --bg: #171d24;
+  --surface: #26303a;
+  --border: #4a5a68;
+  --text: #e3ebf1;
+  --text-muted: #9fb0bc;
+  --primary: #e1b26e;
+  --primary-hover: #f3d298;
+  --accent: #dd9a86;
+}  
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: Bahnschrift, Barlow, sans-serif;
+}
+
+.tower-text {
+  font-family: "Inter Tight", sans-serif;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+}
+
 .card-grid {
-  --card-size: 10vw;
+  --card-size: 20rem;
   display: grid;
   gap: 0rem;
   grid-template-columns: repeat(auto-fill, minmax(var(--card-size), 1fr));
@@ -10,13 +34,64 @@
     --modifier-action-color: rgb(227, 56, 148);
     --modifier-quality-color: rgb(227, 56, 148);
 
-    aspect-ratio: 0.5;
-    font-size: calc(var(--card-size) * 0.07);
+    aspect-ratio: 0.75;
 
-    .unit-name {
-      width:100%;
-      text-align: center;
-      font-family: impact;
+    font-size: calc(var(--card-size) * 0.04);
+
+    h1 {
+      font-size: calc(var(--card-size) * 0.1);
+    }
+
+    h2 {
+      font-size: calc(var(--card-size) * 0.05);
+    }
+
+    .title {
+      width: 100%;
+      margin: 1rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+
+      > * {
+        margin: 0;
+      }
+
+      h2 {
+        color: var(--text-muted);
+      }
+    }
+
+    .points {
+      width: 100%;
+      margin: 0.2rem;
+      display: flex;
+      flex-direction: row;
+      justify-content: center;
+
+      gap: 1rem;
+
+      > * {
+        margin: 0;
+        color: var(--text-muted);
+      }
+    }
+
+    .stats {
+      width: 100%;
+      margin: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+
+      > * {
+        margin: 0;
+      }
+
+      div {
+        color: var(--text-muted);
+        margin-left: 1rem
+      }
     }
 
     .harvester {

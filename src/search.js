@@ -22,40 +22,71 @@ class SearchResults {
     this.query_iter = this.table.search("")
 
     this.query.addEventListener("input", () => {
-      this.query_results.innerHTML = ''
       this.query_iter = this.table.search(this.query.value)
 
-      this.observer.unobserve(this.watch)
-      this.observer.observe(this.watch)
+      this.query_results.replaceChildren(this.buildBatch(LOAD_AMOUNT))
+
+      this.reobserve()
     })
+  }
+
+  reobserve() {
+    this.observer.unobserve(this.watch)
+    this.observer.observe(this.watch)
   }
 
   buildCard(unit) {
     let card = document.importNode(this.card_template.content, true).firstElementChild;
 
-    let name = card.querySelector(".unit-name")
+    let name = card.querySelector(".title .name")
     name.innerText = unit.word.toUpperCase()
     name.classList.add(unit.kindClass())
 
-    card.innerHTML += (
-      "<pre>" + JSON.stringify(unit.unit, null, 2) + "<pre/>"
-    )
+    card.querySelector(".title .kind").innerText = unit.kindClass()
+    card.querySelector(".points .scrabble").innerText += unit.scrabble
+    card.querySelector(".points .budget").innerText += unit.budget
+
+    let stats = card.querySelector(".stats")
+    for (const [stat, value] of unit.stats) {
+      stats.insertAdjacentHTML(
+        "beforeend", `<div>${snakeToCaps(stat)}: ${value}</div>`
+      )
+    }
+
+    for (const [stat, value] of unit.add_mod) {
+      stats.insertAdjacentHTML(
+        "beforeend", `<div>${snakeToCaps(stat)}: +${value}</div>`
+      )
+    }
+
+    for (const [stat, value] of unit.mult_mod) {
+      stats.insertAdjacentHTML(
+        "beforeend", `<div>${snakeToCaps(stat)}: x${value}</div>`
+      )
+    }
 
     return card
   }
 
-  loadContents() {
-    for (let i = 0; i < LOAD_AMOUNT; i++) {
+  buildBatch(count) {
+    const batch = document.createDocumentFragment();
+
+    for (let i = 0; i < count; i++) {
       const next = this.query_iter.next()
 
-      if (next.done) return;
-    
-      this.query_results.appendChild(this.buildCard(next.value))
+      if (next.done) return batch;
+
+      batch.appendChild(this.buildCard(next.value))
     }
 
+    return batch
+  }
+
+  loadContents() {
+    this.query_results.appendChild(this.buildBatch(LOAD_AMOUNT))
+
     // Re-observe incase we need to immediately load more
-    this.observer.unobserve(this.watch)
-    this.observer.observe(this.watch)
+    this.reobserve()
   }
 }
 
