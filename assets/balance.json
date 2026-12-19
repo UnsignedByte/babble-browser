@@ -1,0 +1,49 @@
+{
+  "cost": [
+    { "stat": "damage", "value": 2.0 },
+    { "stat": "range", "value": 6.0 },
+    { "stat": "attack_speed", "value": 22.0 },
+    { "stat": "toughness", "value": 0.167 },
+    { "stat": "armor", "value": 3.0 },
+    { "stat": "splash", "value": 12.0 },
+    { "stat": "slow", "value": 0.4 },
+    { "stat": "stun", "value": 0.6 },
+    { "stat": "poison", "value": 1.3 },
+    { "stat": "chain", "value": 10.0 },
+    { "stat": "pierce", "value": 10.0 },
+    { "stat": "crit", "value": 0.25 },
+    { "stat": "armor_shred", "value": 2.0 },
+    { "stat": "multishot", "value": 13.0 },
+    { "stat": "knockback", "value": 3.0 },
+    { "stat": "heal_aura", "value": 5.0 },
+    { "stat": "dmg_buff_aura", "value": 6.0 },
+    { "stat": "firerate_buff_aura", "value": 6.0 },
+    { "stat": "armor_buff_aura", "value": 5.0 },
+    { "stat": "slow_aura", "value": 5.0 },
+    { "stat": "burn_aura", "value": 5.0 },
+    { "stat": "harvest_amount", "value": 30.0 },
+    { "stat": "harvest_speed", "value": 50.0 },
+    { "stat": "harvest_breadth", "value": 12.0 },
+    { "stat": "harvest_range", "value": 3.0 },
+    { "stat": "multi_harvest", "value": 36.0 },
+    { "stat": "harvest_aura", "value": 6.0 },
+    { "stat": "production_speed", "value": 60.0 },
+    { "stat": "output_rarity", "value": 15.0 },
+    { "stat": "cheap_input", "value": 4.0 }
+  ],
+  "buffPerBudget": [
+    { "stat": "harvest_amount", "value": 0.25 },
+    { "stat": "harvest_speed", "value": 0.05 }
+  ],
+  "wordBonusScale": [
+    { "stat": "poison", "value": 0.9 },
+    { "stat": "damage", "value": 1.35 },
+    { "stat": "harvest_amount", "value": 1.3 },
+    { "stat": "harvest_aura", "value": 1.35 },
+    { "stat": "multi_harvest", "value": 1.35 },
+    { "stat": "chain", "value": 1.35 }
+  ],
+  "towerDamageBaselineScale": 3.0,
+  "towerRangeBaselineScale": 1.33,
+  "harvesterRangeBonusScale": 1.4
+}
