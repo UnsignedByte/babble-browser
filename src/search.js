@@ -9,7 +9,11 @@ class SearchResults {
     this.query_results = document.querySelector("#search-results")
     this.table = table
     this.card_template = card_template
-    this.show_hidden = document.getElementById("show-hidden")
+    this.show_hidden = new ToggleButton(document.getElementById("show-hidden"))
+
+    this.show_towers = new ToggleButton(document.getElementById("show-towers"))
+    this.show_harvesters = new ToggleButton(document.getElementById("show-harvesters"))
+    this.show_modifiers = new ToggleButton(document.getElementById("show-modifiers"))
 
     this.observer = new IntersectionObserver(
       ([entry]) => {
@@ -19,7 +23,11 @@ class SearchResults {
     )
 
     this.query.addEventListener("input", () => this.updateQuery())
-    this.show_hidden.addEventListener("mouseup", () => this.updateQuery())
+
+    this.show_hidden.registerCallback(() => this.updateQuery())
+    this.show_towers.registerCallback(() => this.updateQuery())
+    this.show_harvesters.registerCallback(() => this.updateQuery())
+    this.show_modifiers.registerCallback(() => this.updateQuery())
 
     this.updateQuery();
   }
@@ -29,8 +37,20 @@ class SearchResults {
     this.query_iter = this.table
       .search(this.query.value)
       .filter(unit => 
-        this.show_hidden.classList.contains("pressed") ? true : (unit.allowed && unit.word.length >= 3)
-      )
+        this.show_hidden.pressed ? true : (unit.allowed && unit.word.length >= 3)
+      ).filter(unit => {
+        switch (unit.kind) {
+          case "TOWER":
+            return this.show_towers.pressed
+          case "HARVESTER":
+            return this.show_harvesters.pressed
+          case "MODIFIER_QUALITY":
+          case "MODIFIER_ACTION":
+            return this.show_modifiers.pressed
+          default:
+            console.error(`Unknown tower type ${unit.kind}`)
+        }
+      })
 
     this.query_results.replaceChildren(this.buildBatch(LOAD_AMOUNT))
 
@@ -114,13 +134,6 @@ async function main() {
   const table = await loadTable();
 
   const card_template = await loadTemplate("./fragments/card.html")
-
-  document.querySelectorAll('.button-toggle').forEach(
-    b => b.addEventListener('mouseup', (e) => {
-      console.log("toggle")
-      return e.target.closest('button').classList.toggle('pressed')
-    }
-  ))
 
   let searchRes = new SearchResults(table, card_template);
 }

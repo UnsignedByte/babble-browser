@@ -101,31 +101,23 @@ class Table {
       def_map.set(def.w, def)
     }
 
-    this.unit_map = new Map()
-
     this.trie = new Trie()
 
     for (let unit of units) {
-      console.assert(!this.unit_map.has(unit.word), `${unit.word} already in map under ${this.unit_map.get(unit.word)}`)
-      this.unit_map.set(
-        unit.word, 
-        new Unit(unit, def_map.get(unit.word))
-      )
+      console.assert(!this.trie.has(unit.word), `${unit.word} already in map under ${this.trie.get(unit.word)}`)
 
-      this.trie.insertWord(unit.word)
+      this.trie.insert(unit.word, new Unit(unit, def_map.get(unit.word)))
     }
 
     for (const word of blacklist) {
-      if (this.unit_map.has(word)) {
-        this.unit_map.get(word).allowed = false
+      if (this.trie.has(word)) {
+        this.trie.get(word).allowed = false
       }
     }
     
   }
 
-  * search(prefix) {
-    for (const word of this.trie.search(prefix)) {
-      yield this.unit_map.get(word)
-    }
+  search(prefix) {
+    return this.trie.search(prefix)
   }
 }

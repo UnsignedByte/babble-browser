@@ -2,7 +2,7 @@ class Trie {
   constructor() {
     this.children = new Array(26)
 
-    this.is_word = false
+    this.data = undefined
   }
 
   static wordToPrefixSuffix(word) {
@@ -19,10 +19,19 @@ class Trie {
     return [pre_code - a_code, suffix]
   }
 
+  getSubTrie(prefix) {
+    if (prefix.length === 0) return this;
 
-  insertWord(word) {
+    const [idx, suffix] = Trie.wordToPrefixSuffix(prefix);
+
+    if (this.children[idx] === undefined) return undefined;
+
+    return this.children[idx].getSubTrie(suffix);
+  }
+
+  insert(word, data) {
     if (word.length === 0) {
-      this.is_word = true;
+      this.data = data;
       return;
     }
 
@@ -34,39 +43,37 @@ class Trie {
       this.children[idx] = new Trie()
     }
 
-    this.children[idx].insertWord(suffix)
+    this.children[idx].insert(suffix, data)
   }
 
-  getWord(word) {
-    if (word.length === 0) return this;
-
-    const [idx, suffix] = Trie.wordToPrefixSuffix(word);
-
-    if (this.children[idx] === undefined) return undefined;
-
-    return this.children[idx].getWord(suffix);
+  has(word) {
+    return this.getSubTrie(word)?.data !== undefined
   }
 
-  * enumerate() {
-    if (this.is_word) yield "";
+  get(word) {
+    return this.getSubTrie(word)?.data
+  }
+
+  // Enumerate all the words in a trie with an optional comparator function.
+  // By default, words are returned in Inorder traversal (alphabetical)
+  // cmp(a, b) should return true if two words should be swapped (b coming before a)
+  * enumerate(cmp = (a, b) => false) {
+    if (this.data !== undefined) yield this.data;
+
+    let sub_tries = []
 
     for (const [i, sub_trie] of this.children.entries()) {
       if (sub_trie === undefined) continue;
 
-      const chr = String.fromCharCode(i + "a".charCodeAt(0))
-      for (const word of sub_trie.enumerate()) {
-        yield chr + word;
-      }
+      yield *sub_trie.enumerate()
     }
   }
 
   * search(prefix) {
-    const res = this.getWord(prefix);
+    const res = this.getSubTrie(prefix);
 
     if (res === undefined) return;
 
-    for (const suffix of res.enumerate()) {
-      yield prefix + suffix;
-    }
+    yield *res.enumerate()
   }
 }
