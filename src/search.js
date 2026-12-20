@@ -9,6 +9,7 @@ class SearchResults {
     this.query_results = document.querySelector("#search-results")
     this.table = table
     this.card_template = card_template
+    this.show_hidden = document.getElementById("show-hidden")
 
     this.observer = new IntersectionObserver(
       ([entry]) => {
@@ -18,12 +19,18 @@ class SearchResults {
     )
 
     this.query.addEventListener("input", () => this.updateQuery())
+    this.show_hidden.addEventListener("mouseup", () => this.updateQuery())
 
     this.updateQuery();
   }
 
   updateQuery() {
-    this.query_iter = this.table.search(this.query.value)
+    console.log("query update")
+    this.query_iter = this.table
+      .search(this.query.value)
+      .filter(unit => 
+        this.show_hidden.classList.contains("pressed") ? true : (unit.allowed && unit.word.length >= 3)
+      )
 
     this.query_results.replaceChildren(this.buildBatch(LOAD_AMOUNT))
 
@@ -107,6 +114,13 @@ async function main() {
   const table = await loadTable();
 
   const card_template = await loadTemplate("./fragments/card.html")
+
+  document.querySelectorAll('.button-toggle').forEach(
+    b => b.addEventListener('mouseup', (e) => {
+      console.log("toggle")
+      return e.target.closest('button').classList.toggle('pressed')
+    }
+  ))
 
   let searchRes = new SearchResults(table, card_template);
 }
