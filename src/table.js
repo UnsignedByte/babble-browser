@@ -17,7 +17,8 @@ const STATS = [
 // Custom mapping functions between stats and actual useful values
 function mapStat(stat, value) {
   const overrides = {
-    "attackInterval": v => ["attack_speed", 1 + 1 / v]
+    "attackInterval": v => ["attack_speed", 1 + 1 / v],
+    "toughness": v => ["health", v], // Game uses toughness for health modifier
   }
 
   if (stat in overrides) {
@@ -51,14 +52,16 @@ class Unit {
     this.add_mod = new Map()
     this.mult_mod = new Map()
     if ("deltas" in unit) {
-      for (const {stat, op, value} of unit.deltas) {
+      for (let {stat, op, value} of unit.deltas) {
+        [stat, value] = mapStat(stat, value)
+
         switch (op) {
           case "grant":
           case "add":
             this.add_mod.set(stat, this.add_mod.getOrInsert(stat, 0) + value)
             break;
           case "mult":
-            this.mult_mod.set(stat, this.mult_mod.getOrInsert(stat, 0) * value)
+            this.mult_mod.set(stat, this.mult_mod.getOrInsert(stat, 1) * value)
             break;
           default:
             console.error(`Unknown modifier op ${op}`)
@@ -75,6 +78,8 @@ class Unit {
       this.part_of_speech = definition.p
       console.assert(definition.w === this.word)
     }
+
+    this.allowed = true
   }
 
   kindClass() {
@@ -83,7 +88,7 @@ class Unit {
 }
 
 class Table {
-  constructor(defs, units, default_units) {
+  constructor(defs, units, default_units, blacklist) {
     this.default_units = {}
     for (let default_unit of default_units) {
       console.assert(!(default_unit.kind in this.default_units))
@@ -110,6 +115,11 @@ class Table {
       this.trie.insertWord(unit.word)
     }
 
+    for (const word of blacklist) {
+      if (this.unit_map.has(word)) {
+        this.unit_map.get(word).allowed = false
+      }
+    }
     
   }
 

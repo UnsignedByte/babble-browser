@@ -17,17 +17,17 @@ class SearchResults {
       { rootMargin: "400px" }
     )
 
-    this.observer.observe(this.watch)
+    this.query.addEventListener("input", () => this.updateQuery())
 
-    this.query_iter = this.table.search("")
+    this.updateQuery();
+  }
 
-    this.query.addEventListener("input", () => {
-      this.query_iter = this.table.search(this.query.value)
+  updateQuery() {
+    this.query_iter = this.table.search(this.query.value)
 
-      this.query_results.replaceChildren(this.buildBatch(LOAD_AMOUNT))
+    this.query_results.replaceChildren(this.buildBatch(LOAD_AMOUNT))
 
-      this.reobserve()
-    })
+    this.reobserve()
   }
 
   reobserve() {
@@ -42,7 +42,19 @@ class SearchResults {
     name.innerText = unit.word.toUpperCase()
     name.classList.add(unit.kindClass())
 
-    card.querySelector(".title .kind").innerText = unit.kindClass()
+    let pills = card.querySelector(".title .pills")
+    pills.insertAdjacentHTML("beforeend", `<div>${unit.kindClass()}</div>`)
+
+    if (!unit.allowed) {
+      pills.insertAdjacentHTML("beforeend", `<div>blacklisted</div>`)
+      name.classList.add("strikeout")
+    }
+
+    if (unit.word.length < 3) {
+      pills.insertAdjacentHTML("beforeend", `<div>too short</div>`)
+      name.classList.add("strikeout")
+    }
+
     card.querySelector(".points .scrabble").innerText += unit.scrabble
     card.querySelector(".points .budget").innerText += unit.budget
 

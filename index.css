@@ -16,6 +16,27 @@ body {
   font-family: Bahnschrift, Barlow, sans-serif;
 }
 
+/*
+Source - https://stackoverflow.com/a/16410273
+Posted by daGUY, modified by community. See post 'Timeline' for change history
+Retrieved 2026-12-19, License - CC BY-SA 4.0
+*/
+
+.strikeout {
+  font-size: 4em;
+  line-height: 1em;
+  position: relative;
+}
+.strikeout::after {
+  border-bottom: 0.2em solid;
+  content: "";
+  left: 0;
+  margin-top: calc(0.4em / 2 * -1);
+  position: absolute;
+  right: 0;
+  top: 50%;
+}
+
 .tower-text {
   font-family: "Inter Tight", sans-serif;
   font-weight: 900;
@@ -59,6 +80,25 @@ body {
 
       h2 {
         color: var(--text-muted);
+      }
+    }
+
+    .pills {
+      color: var(--accent);
+      display: flex;
+      flex-direction: row;
+      gap: 0.5rem;
+
+      > * {
+        background-color: color-mix(in srgb, var(--accent) 30%, transparent);
+        border-radius: 0.7em;
+        padding: 0.2em;
+        padding-left: 0.5em;
+        padding-right: 0.5em;
+      }
+
+      > :nth-child(1) {
+        color: var(--primary);
       }
     }
 
