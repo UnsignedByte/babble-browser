@@ -47,3 +47,23 @@ class ToggleButton {
     return this.state;
   }
 }
+
+class DropdownButton {
+  // Dropdown selection
+  constructor(dom, fmt = ((v) => v)) {
+    this.btn = new Button(dom.querySelector(":first-child"))
+    this.fmt = fmt
+
+    this.content = dom.querySelector(":last-child")
+    this.options = []
+
+    const children = Array.from(this.content.children);
+
+    console.assert(children.length >= 1, 'Expected at least one option in dropdown')
+    this.btn.dom.innerText = this.fmt(children[0].innerText)
+
+    for (const option of children) {
+      this.options.push(new Button(option))
+    }
+  }
+}

@@ -15,6 +15,8 @@ class SearchResults {
     this.show_harvesters = new ToggleButton(document.getElementById("show-harvesters"))
     this.show_modifiers = new ToggleButton(document.getElementById("show-modifiers"))
 
+    this.sort_sel = new DropdownButton(document.getElementById("sort-by"))
+
     this.observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) this.loadContents()
@@ -24,10 +26,11 @@ class SearchResults {
 
     this.query.addEventListener("input", () => this.updateQuery())
 
-    this.show_hidden.registerCallback(() => this.updateQuery())
-    this.show_towers.registerCallback(() => this.updateQuery())
-    this.show_harvesters.registerCallback(() => this.updateQuery())
-    this.show_modifiers.registerCallback(() => this.updateQuery())
+    for (let btn of [
+      this.show_hidden, this.show_towers, this.show_harvesters, this.show_modifiers
+    ]) {
+      btn.registerCallback(() => this.updateQuery())
+    }
 
     this.updateQuery();
   }

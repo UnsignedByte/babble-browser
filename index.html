@@ -14,11 +14,19 @@
 
   <div class=header>
     <input id="search" name="search"/>
-    <button type="button" class="button-toggle" id="show-hidden">show blacklisted</button>
+    <button type="button" class="button-toggle" id="show-hidden">show invalid</button>
     <div class="button-multiselect">
       <button type="button" class="pressed" id="show-towers">towers</button>
       <button type="button" class="pressed" id="show-harvesters">harvesters</button>
       <button type="button" class="pressed" id="show-modifiers">modifiers</button>
+    </div>
+    <div class="dropdown" id="sort-by">
+      <button class="button-dropdown">Name</button>
+      <div class="dropdown-content">
+        <button class="button-dropdown-select">Name</button> 
+        <button class="button-dropdown-select">Damage</button> 
+        <button class="button-dropdown-select">Health</button> 
+      </div>
     </div>
   </div>
 

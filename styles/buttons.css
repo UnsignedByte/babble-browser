@@ -1,24 +1,24 @@
-.button-toggle {
+button {
+  border-radius: 1em;
   border: 2px solid var(--border);
   background-color: var(--surface);
   color: var(--text-muted);
-  padding: 0.3em 0.2em;
-  border-radius: 1em;
-  cursor: pointer;
   transition: all 0.3s ease-in-out;
+  cursor: pointer;
+  padding: 0.3em 0.2em;
   box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.2);
+}
 
-  &:hover {
-    background-color: var(--primary-hover);
-    border: 2px solid var(--accent);
-  }
+button:hover {
+  background-color: var(--primary-hover);
+  border-color: var(--accent);
+}
 
-  &.pressed {
-    border: 2px solid var(--primary);
-    background-color: var(--primary);
-    color: var(--text);
-    box-shadow: 2px 2px 10px rgba(255, 0, 0, 0.5);
-  }
+button.pressed {
+  border: 2px solid var(--accent);
+  background-color: var(--primary);
+  color: var(--text);
+  box-shadow: 2px 2px 5px var(--accent);
 }
 
 .button-multiselect {
@@ -30,6 +30,7 @@
     border: 2px solid var(--border);
     color: var(--text-muted);
     cursor: pointer;
+    transition: all 0.3s ease-in-out;
   }
 
   > :not(:first-child) {
@@ -45,8 +46,6 @@
   }
 
   > :hover {
-    background-color: var(--primary-hover);
-    border-color: var(--accent);
     z-index: 1;
   }
 
@@ -56,3 +55,37 @@
     color: var(--text);
   }
 }
+
+
+.dropdown {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+
+  > .dropdown-content {
+    display: flex;
+    visibility: hidden;
+    background-color: none;
+    box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+    flex-direction: column;
+    height: 0;
+    z-index: 10;
+
+    > button {
+      border-radius: 0;
+    }
+
+    transition: all 0.3s ease-in-out;
+  }
+
+  &:hover {
+    > .dropdown-content {
+      visibility: visible;
+    }
+
+    > button {
+      border-radius: 1em 1em 0em 0em;
+    }
+  }
+}
+
